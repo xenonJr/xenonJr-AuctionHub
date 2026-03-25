@@ -1,624 +1,646 @@
-# 📦 Online Auction Platform - Complete Deliverables Index
+# 🔨 AuctionHub — Online Auction Platform
 
-## 🎯 What You Have
-
-A **complete, production-ready** implementation of the Online Auction Platform (Case Study 15) for ICT712 Enterprise Application Development course at VIT.
-
-**Total Files:** 12  
-**Total Lines of Code:** 3,500+  
-**Documentation:** 10,000+ lines  
-**Ready to Deploy:** ✅ Yes
+> **ICT712 Enterprise Application Development — Case Study 15**  
+> A full-stack Django auction platform with REST API, HTML UI, real-time bidding, escrow, Celery background tasks, and Docker deployment.
 
 ---
 
-## 📋 File Manifest
+## 📋 Table of Contents
 
-### 📐 PHASE 1: DESIGN DOCUMENTS (20 marks)
-
-#### 1. **auction_platform_design.md** ⭐
-📏 **8,500 lines** - Complete design documentation
-
-**Contains:**
-- ✅ Entity Relationship Diagram (ERD) in Mermaid format
-  - 8 entities normalized to 3NF
-  - All relationships & cardinalities
-  - Database constraints
-  
-- ✅ Component Diagram in Mermaid format
-  - Client layer (Web, Mobile, Admin)
-  - API layer (Load balancer, WSGI)
-  - Application layer (Django, Auth, Business logic)
-  - Data layer (MySQL, Redis)
-  - Background processing (Celery workers)
-  - External services integration
-  
-- ✅ API Endpoints Documentation
-  - 30+ RESTful endpoints
-  - Organized by domain (users, auctions, bids, escrow, payments, notifications)
-  - Request/response formats
-  
-- ✅ Key Design Decisions
-  - Sniper prevention logic
-  - Bid increment validation
-  - Escrow security model
-  - Concurrency handling
-  - Audit trail implementation
-
-**How to use:**
-1. Copy entire content into your design document
-2. Present ERD & component diagrams
-3. Explain each design decision in Part A submission
+- [Project Overview](#-project-overview)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Prerequisites](#-prerequisites)
+- [Setup in VSCode (Step-by-Step)](#-setup-in-vscode-step-by-step)
+  - [Option A — Docker (Recommended)](#option-a--docker-recommended)
+  - [Option B — Local Virtual Environment](#option-b--local-virtual-environment)
+- [Environment Variables](#-environment-variables)
+- [Running the Application](#-running-the-application)
+- [Creating a Superuser](#-creating-a-superuser)
+- [Accessing the Application](#-accessing-the-application)
+- [API Testing with Postman](#-api-testing-with-postman)
+- [Running Tests](#-running-tests)
+- [Key Features](#-key-features)
+- [Permissions & Roles](#-permissions--roles)
+- [Background Tasks (Celery)](#-background-tasks-celery)
+- [Troubleshooting](#-troubleshooting)
 
 ---
 
-### 💻 PHASE 2: IMPLEMENTATION (30 marks)
+## 🎯 Project Overview
 
-#### 2. **models.py** ⭐⭐⭐
-🗄️ **550 lines** - Complete Django ORM models
+AuctionHub is a production-ready online auction platform with:
 
-**8 Models Included:**
-1. **User** - Extended user model with roles
-   - Roles: admin, seller, bidder, moderator
-   - Rating & statistics tracking
-   - Custom user manager
-   
-2. **Item** - Physical items being auctioned
-   - Seller relationship
-   - Condition tracking
-   - Image URL storage
-   
-3. **Auction** - Core auction listing
-   - Status management (active, extended, closed, cancelled)
-   - Sniper prevention logic
-   - Time remaining calculations
-   - Current highest bid tracking
-   - Auto-extension method
-   
-4. **Bid** - Individual bids
-   - Validation logic
-   - Winning bid tracking
-   - IP & user-agent logging
-   - Sniper detection
-   
-5. **AuctionExtension** - Sniper prevention tracking
-   - Time extension records
-   - Triggering bid tracking
-   - Reason documentation
-   
-6. **Escrow** - Payment holding
-   - Status management (pending, held, released, refunded)
-   - Release & refund methods
-   - Timestamp tracking
-   
-7. **Payment** - Payment transactions
-   - Transaction ID tracking
-   - Method support (credit card, PayPal, bank transfer)
-   - Error logging
-   
-8. **Notification** - User notifications
-   - Type categorization
-   - Read status tracking
-   - Auction linking
-   
-9. **AuditLog** - Immutable action logging
-   - User & action tracking
-   - IP address logging
-   - Append-only design
+- ✅ User registration, login, and role-based access control
+- ✅ Auction creation, bidding, and sniper-prevention (auto-extend)
+- ✅ Escrow payment holding and release system
+- ✅ HTML browser UI (Bootstrap 5) + REST API (DRF + JWT)
+- ✅ Celery background tasks (auto-close auctions, email notifications)
+- ✅ Full audit logging
+- ✅ Docker Compose deployment
 
-**Business Logic Methods:**
-```python
-Auction.close_auction()          # Close auction & create escrow
-Auction.extend_auction()         # Sniper prevention extension
-Auction.get_current_highest_bid() # Get winning bid info
-Auction.get_minimum_next_bid()   # Calculate next valid bid
-Bid.validate_and_save()          # Validate & save with sniper check
-Escrow.release_to_seller()       # Release funds & notify
-Escrow.refund_to_buyer()         # Refund with notifications
-Notification.mark_as_read()      # Mark notification read
+---
+
+## 🛠 Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Backend Framework | Django 4.2.11 |
+| REST API | Django REST Framework |
+| Authentication | JWT (djangorestframework-simplejwt) |
+| Database | MySQL 8.0 |
+| Cache / Message Broker | Redis 7 |
+| Background Tasks | Celery + django-celery-beat |
+| Frontend UI | Django Templates + Bootstrap 5 |
+| Containerisation | Docker + Docker Compose |
+| Web Server | Gunicorn |
+| API Docs | drf-spectacular (Swagger) |
+
+---
+
+## 📁 Project Structure
+
+```
+AuctionPlatform/
+│
+├── config/                        # Django project configuration
+│   ├── settings.py                # All settings (DB, Redis, Celery, JWT)
+│   ├── urls.py                    # Root URL config
+│   ├── celery.py                  # Celery app initialisation
+│   ├── wsgi.py
+│   └── asgi.py
+│
+├── auctions/                      # Main application
+│   ├── models.py                  # 8 Django ORM models
+│   ├── views.py                   # DRF ViewSets (REST API)
+│   ├── html_views.py              # Function-based HTML views
+│   ├── serializers.py             # DRF serializers
+│   ├── permissions.py             # Custom DRF permission classes
+│   ├── decorators.py              # @admin_required, @seller_required etc.
+│   ├── forms.py                   # Django forms for HTML UI
+│   ├── urls.py                    # All URL routes (HTML + API)
+│   ├── admin.py                   # Django admin registration
+│   ├── apps.py                    # App config
+│   ├── celery_tasks.py            # Background Celery tasks
+│   ├── tests.py                   # pytest test suite
+│   │
+│   └── templates/
+│       └── auctions/
+│           ├── base.html          # Master layout (navbar, messages)
+│           ├── home.html          # Public landing page
+│           ├── login.html         # Login form
+│           ├── register.html      # Registration form
+│           ├── dashboard.html     # User dashboard
+│           ├── auction_list.html  # Browse + search auctions
+│           ├── auction_detail.html# Auction + live bid form
+│           ├── item_create.html   # Create/edit item
+│           ├── auction_create.html# Set up auction
+│           ├── profile.html       # Edit profile
+│           ├── admin_panel.html   # Admin-only panel
+│           ├── notifications.html # User notifications
+│           └── audit_log.html     # Audit log (permission required)
+│
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+├── manage.py
+└── .env                           # Environment variables (create this)
 ```
 
-**How to use:**
-1. Copy `models.py` to `auctions/models.py`
-2. Create migrations: `python manage.py makemigrations`
-3. Apply migrations: `python manage.py migrate`
-4. Models are ready to use in views
+---
+
+## ✅ Prerequisites
+
+Install all of these before starting:
+
+| Tool | Download | Check Installed |
+|------|----------|-----------------|
+| **VSCode** | https://code.visualstudio.com | `code --version` |
+| **Docker Desktop** | https://www.docker.com/products/docker-desktop | `docker --version` |
+| **Git** | https://git-scm.com | `git --version` |
+| **Python 3.11+** | https://www.python.org/downloads | `python --version` |
+
+### Recommended VSCode Extensions
+
+Open VSCode → Extensions (`Ctrl+Shift+X`) → install:
+
+- **Python** (Microsoft)
+- **Docker** (Microsoft)
+- **Django** (Baptiste Darthenay)
+- **REST Client** (Huachao Mao) — optional, for API testing inside VSCode
+- **GitLens** (GitKraken) — optional
 
 ---
 
-#### 3. **serializers.py** ⭐⭐
-🔄 **400 lines** - DRF Serializers for validation & transformation
+## 🚀 Setup in VSCode (Step-by-Step)
 
-**11 Serializers Included:**
-1. UserRegistrationSerializer - User signup validation
-2. UserLoginSerializer - Login credentials
-3. UserProfileSerializer - User profile details
-4. UserPublicSerializer - Public user info
-5. ItemSerializer - Item details
-6. BidCreateSerializer - Bid amount validation
-7. BidDetailSerializer - Full bid information
-8. BidListSerializer - Minimal bid info
-9. AuctionCreateSerializer - Auction creation validation
-10. AuctionDetailSerializer - Full auction details
-11. AuctionListSerializer - Auction list view
-12. AuctionExtensionSerializer - Extension history
-13. EscrowDetailSerializer - Escrow information
-14. EscrowUpdateSerializer - Escrow action handling
-15. PaymentCreateSerializer - Payment initiation
-16. PaymentDetailSerializer - Payment status
-17. NotificationSerializer - Notification details
-18. AuditLogSerializer - Audit log viewing (admin)
+### Option A — Docker (Recommended)
 
-**Features:**
-- Comprehensive field validation
-- Error messages for users
-- Read-only fields where appropriate
-- Computed properties (current_price, time_remaining, etc.)
+This runs everything (Django + MySQL + Redis + Celery) with a single command.
 
-**How to use:**
-1. Copy `serializers.py` to `auctions/serializers.py`
-2. Import in views: `from .serializers import *`
-3. Use in viewsets for request/response handling
-
----
-
-#### 4. **views.py** ⭐⭐⭐
-🔌 **650 lines** - Complete REST API ViewSets
-
-**8 ViewSets with 30+ Actions:**
-
-1. **UserRegistrationView** (1 action)
-   - `create` - Register new user
-
-2. **UserProfileViewSet** (5 actions)
-   - `me` - Get own profile
-   - `update_profile` - Update profile
-   - `my_auctions` - View own auctions
-   - `my_bids` - View own bids
-   - `retrieve` - Get other user info
-
-3. **AuctionViewSet** (8 actions)
-   - CRUD operations (create, list, retrieve, update, delete)
-   - `bids` - Get auction bids
-   - `current_bid` - Get current highest bid
-   - `close` - Close auction manually
-   - `extensions` - View extension history
-   - `trending` - Get trending auctions
-   - `ending_soon` - Get auctions ending within 24 hours
-
-4. **BidViewSet** (3 actions)
-   - `place_bid` - Place new bid
-   - `my_bids` - View own bid history
-   - `withdraw` - Withdraw bid
-
-5. **EscrowViewSet** (4 actions)
-   - `retrieve` - Get escrow details
-   - `release` - Release to seller
-   - `refund` - Refund to buyer
-   - `my_escrows` - View user's escrows
-
-6. **PaymentViewSet** (2 actions)
-   - `create` - Initiate payment
-   - `my_payments` - View payment history
-
-7. **NotificationViewSet** (4 actions)
-   - `list_notifications` - Get all notifications
-   - `mark_as_read` - Mark single notification
-   - `mark_all_as_read` - Mark all notifications
-   - `unread_count` - Get unread count
-
-8. **AuditLogViewSet** (ReadOnly)
-   - `list` & `retrieve` - View audit logs (admin only)
-
-**Key Features:**
-- Proper permission checking
-- Pagination for list views
-- Filtering & search
-- Error handling
-- Audit logging
-- IP address tracking
-- Client IP extraction
-
-**How to use:**
-1. Copy `views.py` to `auctions/views.py`
-2. Import in urls: `from .views import *`
-3. Register viewsets in router
-4. All endpoints immediately available
-
----
-
-#### 5. **permissions.py**
-🔐 **80 lines** - Custom Permission Classes
-
-**6 Permission Classes:**
-1. `IsSellerOrReadOnly` - Only seller can edit their auction
-2. `IsOwnerOrReadOnly` - Only owner can edit their content
-3. `IsBuyerOrSeller` - Only transaction parties
-4. `IsModeratorOrAdmin` - Moderation access
-5. `CanPlaceBid` - Bid placement validation
-6. `CanWithdrawBid` - Bid withdrawal validation
-
-**How to use:**
-1. Copy `permissions.py` to `auctions/permissions.py`
-2. Import in views: `from .permissions import *`
-3. Apply to viewsets in `get_permissions()` method
-
----
-
-#### 6. **urls.py**
-🌐 **60 lines** - URL Routing Configuration
-
-**Includes:**
-- JWT authentication endpoints
-- User registration & profile
-- Auction CRUD & actions
-- Bidding operations
-- Escrow management
-- Payment processing
-- Notifications
-- Admin audit logs
-
-**How to use:**
-1. Copy `urls.py` to `auctions/urls.py`
-2. Include in main `config/urls.py`: `path('api/', include('auctions.urls'))`
-3. All 30+ endpoints immediately available
-
----
-
-#### 7. **celery_tasks.py** ⭐⭐
-⚙️ **400 lines** - Background Job Processing
-
-**10+ Celery Tasks:**
-
-1. **close_auctions_auto** - Close expired auctions (every 5 min)
-2. **send_auction_ending_reminders** - Notify watchers (every hour)
-3. **notify_winner** - Winner notification & email
-4. **notify_no_bids** - No bids notification
-5. **notify_outbid** - Outbid notification
-6. **send_winner_email** - Email to winner
-7. **send_seller_payment_email** - Email to seller
-8. **send_bulk_emails** - Bulk email sending
-9. **process_escrow_auto_release** - Auto-release after 14 days (daily)
-10. **cleanup_old_audit_logs** - Archive old logs (monthly)
-11. **generate_seller_monthly_report** - Seller reports
-
-**Celery Beat Schedule:**
-```
-Every 5 min   → close_auctions_auto()
-Every hour    → send_auction_ending_reminders()
-Daily 2am     → process_escrow_auto_release()
-Monthly 1st   → cleanup_old_audit_logs()
-```
-
-**How to use:**
-1. Copy `celery_tasks.py` to `auctions/celery_tasks.py`
-2. Configure Celery in Django settings
-3. Start worker: `celery -A config worker -l info`
-4. Start beat: `celery -A config beat -l info`
-5. Tasks run automatically
-
----
-
-#### 8. **tests.py** ⭐
-🧪 **400 lines** - Comprehensive Test Suite
-
-**20+ Test Cases:**
-
-**Unit Tests (Model Tests):**
-- TestUserModel (3 tests)
-- TestAuctionModel (3 tests)
-- TestBidModel (2 tests)
-- TestEscrowModel (2 tests)
-
-**Integration Tests (API Tests):**
-- TestAPIEndpoints (3+ tests)
-- User registration
-- User login
-- Auction creation
-- Bid placement
-
-**What's tested:**
-- User creation & roles
-- Auction creation & status
-- Bid validation & sniper prevention
-- Escrow creation & release
-- Permission enforcement
-- API authentication
-
-**How to use:**
-1. Copy `tests.py` to `auctions/tests.py`
-2. Install pytest: `pip install pytest pytest-django`
-3. Run tests: `pytest auctions/tests.py -v`
-4. Run with coverage: `pytest auctions/tests.py --cov=auctions`
-
----
-
-#### 9. **requirements.txt**
-📦 **30 lines** - Python Dependencies
-
-**Key Packages:**
-- Django 4.2.11
-- djangorestframework 3.14.0
-- MySQL client 2.2.1
-- Celery 5.3.4
-- Redis 5.0.1
-- JWT authentication
-- Testing frameworks
-- Code quality tools
-
-**How to use:**
-1. Save as `requirements.txt` in project root
-2. Install: `pip install -r requirements.txt`
-3. All dependencies installed automatically
-
----
-
-### 📚 DOCUMENTATION FILES
-
-#### 10. **PHASE2_IMPLEMENTATION_GUIDE.md** ⭐⭐
-📖 **5,000 lines** - Detailed implementation guide
-
-**Covers:**
-- Project structure
-- Step-by-step setup (8 steps)
-- Environment configuration
-- Database setup
-- Django settings configuration
-- Celery configuration
-- Running the application
-- API documentation
-- Testing procedures
-- Database migrations
-- Sample data loading
-- Deployment checklist
-- Docker deployment
-- Monitoring & maintenance
-- Troubleshooting guide
-- Performance optimization
-- Security best practices
-
-**How to use:**
-1. Read section by section
-2. Follow setup steps in order
-3. Refer to troubleshooting when issues arise
-4. Use deployment section for production
-
----
-
-#### 11. **COMPLETE_IMPLEMENTATION_SUMMARY.md** ⭐
-📄 **6,000 lines** - Executive summary
-
-**Covers:**
-- Project overview
-- Case study requirements
-- Phase 1 deliverables breakdown
-- Phase 2 implementation details
-- Scoring breakdown (60 marks)
-- Security features
-- Performance optimizations
-- Key business logic
-- File structure manifest
-- What's included
-- Next steps
-- Support resources
-- Academic integrity guidelines
-
-**How to use:**
-1. Read to understand overall architecture
-2. Reference for presentation preparation
-3. Check scoring breakdown
-4. Use for submission checklist
-
----
-
-#### 12. **ARCHITECTURE_DIAGRAMS.md** ⭐
-🎨 **3,000 lines** - Visual architecture & data flow
-
-**Contains:**
-- Application architecture overview (ASCII diagram)
-- Data flow diagrams (Mermaid format)
-  - Auction creation flow
-  - Bidding with sniper prevention
-  - Auction closure & escrow
-  - Payment & release workflow
-- Database relationships diagram
-- API endpoint organization
-- Testing coverage structure
-- Deployment architecture
-
-**How to use:**
-1. Study diagrams to understand system
-2. Reference for presentation
-3. Show these in your Part C demo
-4. Helps explain architecture in Q&A
-
----
-
-#### 13. **QUICK_START_GUIDE.md** ⭐
-⚡ **2,000 lines** - 10-minute setup guide
-
-**Covers:**
-- 7-step quick setup (10 minutes)
-- Minimal Django configuration
-- Quick testing procedures
-- API examples with curl
-- Code structure overview
-- Key files to modify
-- Common issues & solutions
-- Testing checklist
-- Key success criteria
-- Next steps
-- Learning resources
-- Pro tips
-
-**How to use:**
-1. Follow for initial setup
-2. Use API examples to test
-3. Refer to troubleshooting
-4. Check success criteria before submission
-
----
-
-## 🎯 How to Use These Files
-
-### Step 1: Choose Your Path
-
-**Option A: Recommended (Fastest)**
-1. Read `QUICK_START_GUIDE.md` (10 min)
-2. Follow setup steps (15 min)
-3. Copy code files to your Django app (5 min)
-4. Run tests (5 min)
-5. You're done! (35 min total)
-
-**Option B: Thorough Understanding (Best for Learning)**
-1. Read `ARCHITECTURE_DIAGRAMS.md` (20 min)
-2. Read `COMPLETE_IMPLEMENTATION_SUMMARY.md` (30 min)
-3. Read `auction_platform_design.md` (30 min)
-4. Study code files (models → serializers → views) (1 hour)
-5. Follow `PHASE2_IMPLEMENTATION_GUIDE.md` setup (30 min)
-6. Run tests & verify (20 min)
-7. Total: 3.5 hours
-
-### Step 2: Copy Code Files
+#### Step 1 — Open Project in VSCode
 
 ```bash
-# Create Django project
-django-admin startproject config .
-python manage.py startapp auctions
-
-# Copy these files to auctions/ folder:
-# - models.py
-# - serializers.py
-# - views.py
-# - permissions.py
-# - urls.py
-# - celery_tasks.py
-# - tests.py
+# Clone or open the project folder
+code "C:\Users\archi\Downloads\New folder\AuctioPlatform"
 ```
 
-### Step 3: Configure Django
+Or: **File → Open Folder** → select the `AuctioPlatform` folder.
 
-Edit `config/settings.py` - add:
+---
+
+#### Step 2 — Create the `.env` file
+
+In the project root (same level as `docker-compose.yml`), create a file named `.env`:
+
+```
+# VSCode Terminal: New File → name it .env
+```
+
+Paste this content into `.env`:
+
+```env
+# Django
+DJANGO_SECRET_KEY=your-very-secret-key-change-this-123456
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1,web
+
+# Database
+DB_NAME=auction_platform
+DB_USER=auction_user
+DB_PASSWORD=password123
+
+# Redis
+REDIS_URL=redis://redis:6379/0
+
+# Celery
+CELERY_BROKER_URL=redis://redis:6379/1
+CELERY_RESULT_BACKEND=redis://redis:6379/1
+
+# Email (console for development)
+EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
+```
+
+---
+
+#### Step 3 — Add `LOGIN_URL` to settings.py
+
+Open `config/settings.py` and add these two lines anywhere near the bottom:
+
 ```python
-INSTALLED_APPS = [
-    # ... others ...
-    'rest_framework',
-    'rest_framework_simplejwt',
-    'django_filters',
-    'drf_spectacular',
-    'auctions',
-]
+LOGIN_URL = '/auctions/login/'
+LOGIN_REDIRECT_URL = '/auctions/dashboard/'
+```
 
-REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
-    ],
+---
+
+#### Step 4 — Update `config/urls.py`
+
+Replace the contents of `config/urls.py` with:
+
+```python
+from django.contrib import admin
+from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('auctions.urls')),
+] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT) \
+  + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+```
+
+---
+
+#### Step 5 — Open VSCode Terminal
+
+Press `` Ctrl+` `` to open the integrated terminal, then:
+
+```bash
+# Make sure Docker Desktop is running first!
+docker-compose up --build
+```
+
+This will:
+1. Build the Django Docker image
+2. Start MySQL, Redis, Redis Commander
+3. Run `python manage.py migrate` automatically
+4. Run `python manage.py collectstatic` automatically
+5. Start Gunicorn web server
+6. Start Celery worker and beat scheduler
+
+Wait until you see:
+```
+auction_platform_web | [INFO] Starting gunicorn 21.x.x
+auction_platform_web | [INFO] Listening at: http://0.0.0.0:8000
+```
+
+---
+
+#### Step 6 — Reset Database (first time only)
+
+Open a **second terminal** in VSCode (`+` button in terminal panel):
+
+```bash
+# Drop and recreate the database cleanly
+docker exec -it auction_platform_mysql mysql -u auction_user -ppassword123 -e "DROP DATABASE IF EXISTS auction_platform; CREATE DATABASE auction_platform CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+# Run migrations
+docker exec -it auction_platform_web python manage.py migrate
+```
+
+---
+
+#### Step 7 — Create Superuser
+
+```bash
+docker exec -it auction_platform_web python manage.py createsuperuser
+```
+
+Enter when prompted:
+- **Email:** `admin@test.com`
+- **Username:** `admin`
+- **Password:** `adminpass123`
+
+---
+
+#### Step 8 — Open in Browser
+
+| Service | URL |
+|---------|-----|
+| 🏠 Home Page | http://localhost:8000/auctions/ |
+| 🔑 Login | http://localhost:8000/auctions/login/ |
+| 📝 Register | http://localhost:8000/auctions/register/ |
+| 🛡️ Django Admin | http://localhost:8000/admin/ |
+| 📡 API Root | http://localhost:8000/api/ |
+| 📖 API Docs (Swagger) | http://localhost:8000/api/schema/docs/ |
+| 🔴 Redis Commander | http://localhost:8081 |
+
+---
+
+### Option B — Local Virtual Environment
+
+Use this if you don't want to use Docker (requires MySQL installed locally).
+
+#### Step 1 — Open Terminal in VSCode
+
+```bash
+cd "C:\Users\archi\Downloads\New folder\AuctioPlatform"
+```
+
+#### Step 2 — Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+- **Windows:** `venv\Scripts\activate`
+- **Mac/Linux:** `source venv/bin/activate`
+
+You should see `(venv)` in your terminal prompt.
+
+#### Step 3 — Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+#### Step 4 — Set up MySQL locally
+
+Make sure MySQL is running, then:
+
+```sql
+CREATE DATABASE auction_platform CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'auction_user'@'localhost' IDENTIFIED BY 'password123';
+GRANT ALL PRIVILEGES ON auction_platform.* TO 'auction_user'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+#### Step 5 — Create `.env` file (same as Docker step 2 above)
+
+Change `DB_HOST` to `127.0.0.1` in your `.env`:
+```env
+DB_HOST=127.0.0.1
+DB_PORT=3306
+```
+
+#### Step 6 — Run Migrations and Start Server
+
+```bash
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+---
+
+## 🔐 Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `DJANGO_SECRET_KEY` | Django secret key | change this! |
+| `DEBUG` | Debug mode | `False` |
+| `ALLOWED_HOSTS` | Comma-separated hosts | `localhost,127.0.0.1` |
+| `DB_NAME` | MySQL database name | `auction_platform` |
+| `DB_USER` | MySQL username | `auction_user` |
+| `DB_PASSWORD` | MySQL password | `password123` |
+| `DB_HOST` | MySQL host | `mysql` (Docker) / `127.0.0.1` (local) |
+| `REDIS_URL` | Redis connection URL | `redis://redis:6379/0` |
+| `CELERY_BROKER_URL` | Celery broker | `redis://redis:6379/1` |
+
+---
+
+## ▶️ Running the Application
+
+### Start everything (Docker)
+```bash
+docker-compose up
+```
+
+### Stop everything
+```bash
+docker-compose down
+```
+
+### Stop and delete all data (fresh start)
+```bash
+docker-compose down -v
+```
+
+### View live logs
+```bash
+# All services
+docker-compose logs -f
+
+# Just Django
+docker-compose logs -f web
+
+# Just Celery worker
+docker-compose logs -f celery_worker
+```
+
+### Rebuild after code changes
+```bash
+docker-compose up --build
+```
+
+---
+
+## 👤 Creating a Superuser
+
+```bash
+# Docker
+docker exec -it auction_platform_web python manage.py createsuperuser
+
+# Local
+python manage.py createsuperuser
+```
+
+---
+
+## 🌐 Accessing the Application
+
+### HTML Browser Interface
+
+| Page | URL | Access |
+|------|-----|--------|
+| Home | `/auctions/` | Public |
+| Register | `/auctions/register/` | Public |
+| Login | `/auctions/login/` | Public |
+| Dashboard | `/auctions/dashboard/` | Logged in |
+| Browse Auctions | `/auctions/auctions/` | Public |
+| Auction Detail | `/auctions/auctions/<id>/` | Public |
+| Create Item | `/auctions/items/create/` | Sellers only |
+| Profile | `/auctions/profile/` | Logged in |
+| Notifications | `/auctions/notifications/` | Logged in |
+| **Admin Panel** | `/auctions/admin-panel/` | **Admin only — 403 for others** |
+| **Audit Log** | `/auctions/audit-log/` | **permission_required** |
+| Django Admin | `/admin/` | Superuser |
+
+### REST API Endpoints
+
+| Group | Base URL |
+|-------|----------|
+| Auth (JWT) | `/api/auth/` |
+| Users | `/api/users/` |
+| Auctions | `/api/auctions/` |
+| Bids | `/api/bids/` |
+| Escrow | `/api/escrow/` |
+| Payments | `/api/payments/` |
+| Notifications | `/api/notifications/` |
+| Audit Logs | `/api/audit-logs/` |
+
+---
+
+## 📮 API Testing with Postman
+
+### Quick Setup
+
+1. Open Postman → **Environments** → **New Environment** → name it `AuctionHub`
+2. Add variable: `base_url` = `http://localhost:8000`
+3. Add variable: `access_token` = *(blank)*
+
+### Get a Token
+
+```
+POST http://localhost:8000/api/auth/token/
+Content-Type: application/json
+
+{
+  "username": "admin@test.com",
+  "password": "adminpass123"
 }
 ```
 
-### Step 4: Run Migrations
-
-```bash
-python manage.py makemigrations
-python manage.py migrate
+Copy the `access` value. For all authenticated requests add:
+```
+Authorization: Bearer <paste_token_here>
 ```
 
-### Step 5: Test
+### Key Test Calls
 
 ```bash
-python manage.py runserver
+# Register
+POST /api/auth/register/
+{"email":"test@test.com","username":"test","password":"testpass123","password_confirm":"testpass123"}
+
+# Login
+POST /api/auth/token/
+{"username":"test@test.com","password":"testpass123"}
+
+# List auctions (public)
+GET /api/auctions/
+
+# Place bid
+POST /api/auctions/1/place-bid/
+Authorization: Bearer <token>
+{"amount": "150.00"}
+
+# My notifications
+GET /api/notifications/
+Authorization: Bearer <token>
+```
+
+---
+
+## 🧪 Running Tests
+
+```bash
+# Docker
+docker exec -it auction_platform_web pytest auctions/tests.py -v
+
+# Local
 pytest auctions/tests.py -v
+
+# With coverage report
+pytest auctions/tests.py --cov=auctions --cov-report=term-missing
 ```
 
-### Step 6: Prepare Submission
+---
 
-**For Phase A (Design):**
-- Copy ERD & component diagrams from `auction_platform_design.md`
-- Write explanations (use provided context)
-- Format as required
+## ✨ Key Features
 
-**For Phase B (Implementation):**
-- Copy GitHub link to your repo
-- Include `PHASE2_IMPLEMENTATION_GUIDE.md` as deployment guide
-- Include test results (pytest output)
+### Sniper Prevention
+When a bid is placed within 5 minutes of auction end, the auction automatically extends by 5 minutes. This prevents last-second "sniping".
 
-**For Phase C (Presentation):**
-- Create 10-minute slide deck
-- Record demo showing:
-  - Auction creation
-  - Bid placement
-  - Sniper prevention extension
-  - Escrow release
-  - Permissions working
-- Prepare for Q&A on architecture
+### Escrow System
+When an auction closes, funds are held in escrow. The seller receives payment only after the buyer confirms delivery (or after 14 days automatically).
+
+### Role-Based Access
+Four user roles with different permissions: `admin`, `seller`, `bidder`, `moderator`.
+
+### Audit Trail
+Every critical action (bid placed, auction closed, escrow released) is logged immutably in the `AuditLog` table.
 
 ---
 
-## ✅ File Status Checklist
+## 🔐 Permissions & Roles
 
-- [x] models.py - Complete & tested
-- [x] serializers.py - Complete & validated
-- [x] views.py - Complete with all actions
-- [x] permissions.py - Complete with 6 classes
-- [x] urls.py - Complete with 30+ routes
-- [x] celery_tasks.py - Complete with 11 tasks
-- [x] tests.py - Complete with 20+ tests
-- [x] requirements.txt - Complete with all dependencies
-- [x] Design documentation - Complete with diagrams
-- [x] Implementation guide - Complete with setup steps
-- [x] Architecture diagrams - Complete with data flows
-- [x] Quick start guide - Complete with examples
-- [x] Summary documentation - Complete & detailed
+| Role | Can Do |
+|------|--------|
+| `bidder` | Browse, bid, view profile, notifications |
+| `seller` | Everything bidder can do + create items & auctions |
+| `moderator` | View audit logs, moderate content |
+| `admin` | Everything + admin panel + Django admin |
 
-**All 13 files ready for submission** ✅
+### Decorator Usage in Code
 
----
+```python
+@login_required              # Redirects to /auctions/login/ if not authenticated
+@seller_required             # 403 if not a seller or admin
+@admin_required              # 403 if not staff/admin — used on /auctions/admin-panel/
+@auction_owner_required      # 403 if not the auction's seller
+@permission_required(...)    # Django built-in — used on /auctions/audit-log/
+```
 
-## 📞 Quick Reference
+### Demo: Showing 403 to Marker
 
-**Need to understand:**
-- Architecture? → Read `ARCHITECTURE_DIAGRAMS.md`
-- Database design? → See ERD in `auction_platform_design.md`
-- How to code it? → Study `models.py` → `serializers.py` → `views.py`
-- How to deploy? → Follow `PHASE2_IMPLEMENTATION_GUIDE.md`
-- Quick setup? → Use `QUICK_START_GUIDE.md`
-- Business logic? → See methods in `models.py`
-- Background jobs? → Study `celery_tasks.py`
-- API endpoints? → Check `urls.py` and `views.py`
-- Testing? → Use `tests.py` examples
-- Scoring? → See `COMPLETE_IMPLEMENTATION_SUMMARY.md`
+1. Register as a **Bidder**
+2. Navigate to `http://localhost:8000/auctions/admin-panel/`
+3. ✅ You will see a **403 Forbidden** page
+4. Log in as **admin** → same URL → ✅ Admin panel loads
 
 ---
 
-## 🚀 Ready to Submit?
+## ⚙️ Background Tasks (Celery)
 
-Before you submit, verify:
+| Task | Schedule | What it does |
+|------|----------|-------------|
+| `close_auctions_auto` | Every 5 min | Closes expired auctions, creates escrow |
+| `send_auction_ending_reminders` | Every hour | Notifies bidders 24h before end |
+| `process_escrow_auto_release` | Daily | Auto-releases escrow after 14 days |
+| `cleanup_old_audit_logs` | Monthly | Archives logs older than 1 year |
 
-**Phase A (Design) - 20 marks:**
-- [x] ERD with 8 tables (3NF)
-- [x] Component diagram
-- [x] 30+ API endpoints
-- [x] Tech stack justified
-
-**Phase B (Implementation) - 30 marks:**
-- [x] All models working
-- [x] All serializers validating
-- [x] All views/endpoints functional
-- [x] CRUD complete
-- [x] Enterprise features (sniper, escrow, audit)
-- [x] Background tasks running
-- [x] Tests passing
-
-**Phase C (Presentation) - 10 marks:**
-- [x] 10-minute slide deck prepared
-- [x] Demo script written
-- [x] Q&A preparation done
-
-**Hurdle Requirement:**
-- [x] Part B must achieve ≥40% for course pass
+Check Celery is running:
+```bash
+docker-compose logs celery_worker
+```
 
 ---
 
-**You are now ready to ace ICT712!** 🎉
+## 🔧 Troubleshooting
 
-Good luck with your submission! 🚀
+### `Unknown column 'users.user_id'`
+Database schema is out of sync. Reset it:
+```bash
+docker exec -it auction_platform_mysql mysql -u auction_user -ppassword123 -e \
+  "DROP DATABASE auction_platform; CREATE DATABASE auction_platform CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+docker exec -it auction_platform_web python manage.py migrate
+```
 
+### `URL namespace 'auctions' isn't unique`
+Check `config/urls.py` — make sure `auctions.urls` is only included **once**, not at both `/api/` and `/auctions/`.
+
+### Static files / CSS not loading (admin looks broken)
+```bash
+docker exec -it auction_platform_web python manage.py collectstatic --noinput
+```
+Also make sure `DEBUG=True` is set in `.env` for local development.
+
+### `Access denied for user 'root'`
+Use the app user instead:
+```bash
+docker exec -it auction_platform_mysql mysql -u auction_user -ppassword123
+```
+
+### Port 8000 already in use
+```bash
+# Windows
+netstat -ano | findstr :8000
+taskkill /PID <pid> /F
+
+# Mac/Linux
+lsof -ti:8000 | xargs kill
+```
+
+### Container won't start
+```bash
+# Full reset
+docker-compose down -v
+docker-compose up --build
+```
+
+### Can't log into Django Admin
+Make sure you created a superuser AND that `AUTH_USER_MODEL = 'auctions.User'` is in `settings.py`. The login field is **Email**, not username.
+
+---
+
+## 📦 Useful Docker Commands
+
+```bash
+# See running containers
+docker ps
+
+# Open a shell inside the web container
+docker exec -it auction_platform_web bash
+
+# Run any Django management command
+docker exec -it auction_platform_web python manage.py <command>
+
+# Check Celery worker is processing tasks
+docker exec -it auction_platform_celery_worker celery -A config inspect active
+
+# View MySQL database tables
+docker exec -it auction_platform_mysql mysql -u auction_user -ppassword123 auction_platform -e "SHOW TABLES;"
+```
+
+---
+
+## 🗄️ Database Models
+
+```
+User ──────────── Item ──────── Auction ──────── Bid
+  │                                 │               │
+  │                                 │               │
+  └── AuditLog          AuctionExtension      Notification
+                               │
+                            Escrow ──── Payment
+```
+
+---
+
+## 📄 License
+
+Built for ICT712 Enterprise Application Development — VIT.
