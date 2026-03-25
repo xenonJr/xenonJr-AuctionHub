@@ -1,0 +1,71 @@
+{# auctions/templates/auctions/auction_create.html #}
+{% extends "auctions/base.html" %}
+{% block title %}Set Up Auction — AuctionHub{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+
+      <h3 class="fw-bold mb-1">
+        <i class="bi bi-hammer me-2 text-primary"></i>Set Up Auction
+      </h3>
+      <p class="text-muted mb-4">for <strong>{{ item.title }}</strong></p>
+
+      <div class="card">
+        <div class="card-body p-4">
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Start Date &amp; Time *</label>
+                {{ form.start_time }}
+                {% if form.start_time.errors %}<div class="text-danger small">{{ form.start_time.errors.0 }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">End Date &amp; Time *</label>
+                {{ form.end_time }}
+                {% if form.end_time.errors %}<div class="text-danger small">{{ form.end_time.errors.0 }}</div>{% endif %}
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Starting Price (£) *</label>
+                {{ form.starting_price }}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Reserve Price (£)</label>
+                {{ form.reserve_price }}
+                <div class="form-text">Optional floor price.</div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Min Increment (£) *</label>
+                {{ form.min_bid_increment }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Category</label>
+              {{ form.category }}
+            </div>
+
+            {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors.0 }}</div>
+            {% endif %}
+
+            <div class="d-flex gap-2 mt-3">
+              <button type="submit" class="btn btn-success">
+                <i class="bi bi-check-lg me-1"></i>Launch Auction
+              </button>
+              <a href="{% url 'auctions:dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

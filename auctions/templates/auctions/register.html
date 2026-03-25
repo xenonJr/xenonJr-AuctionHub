@@ -1,0 +1,81 @@
+{# auctions/templates/auctions/register.html #}
+{% extends "auctions/base.html" %}
+{% block title %}Register — AuctionHub{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+
+      <div class="card mt-4">
+        <div class="card-body p-4">
+
+          <h4 class="fw-bold mb-1 text-center">
+            <i class="bi bi-person-plus me-2 text-primary"></i>Create Account
+          </h4>
+          <p class="text-muted text-center mb-4">Join AuctionHub today</p>
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="row g-2 mb-3">
+              <div class="col">
+                <label class="form-label fw-semibold">First Name</label>
+                {{ form.first_name }}
+              </div>
+              <div class="col">
+                <label class="form-label fw-semibold">Last Name</label>
+                {{ form.last_name }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Email</label>
+              {{ form.email }}
+              {% if form.email.errors %}<div class="text-danger small">{{ form.email.errors.0 }}</div>{% endif %}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Username</label>
+              {{ form.username }}
+              {% if form.username.errors %}<div class="text-danger small">{{ form.username.errors.0 }}</div>{% endif %}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">I want to…</label>
+              {{ form.role }}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Password</label>
+              {{ form.password }}
+              {% if form.password.errors %}<div class="text-danger small">{{ form.password.errors.0 }}</div>{% endif %}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Confirm Password</label>
+              {{ form.password_confirm }}
+            </div>
+
+            {% if form.non_field_errors %}
+            <div class="alert alert-danger py-2">{{ form.non_field_errors.0 }}</div>
+            {% endif %}
+
+            <div class="d-grid mt-3">
+              <button type="submit" class="btn btn-primary">Create Account</button>
+            </div>
+          </form>
+
+          <hr />
+          <p class="text-center mb-0 small">
+            Already have an account?
+            <a href="{% url 'auctions:login' %}">Sign in</a>
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{# auctions/templates/auctions/notifications.html #}
+{% extends "auctions/base.html" %}
+{% block title %}Notifications — AuctionHub{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h3 class="fw-bold mb-4"><i class="bi bi-bell me-2"></i>Notifications</h3>
+
+  <div class="list-group">
+    {% for notif in notifications %}
+    <div class="list-group-item {% if not notif.is_read %}list-group-item-warning{% endif %} d-flex justify-content-between align-items-start">
+      <div>
+        <div class="fw-semibold">{{ notif.get_type_display }}</div>
+        <div>{{ notif.message }}</div>
+        <small class="text-muted">{{ notif.created_at|date:"d M Y H:i" }}</small>
+      </div>
+      {% if not notif.is_read %}
+      <form method="post" action="{% url 'auctions:mark_read' notif.notification_id %}" class="ms-3">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-outline-secondary">Mark read</button>
+      </form>
+      {% else %}
+      <span class="badge bg-light text-secondary ms-3">Read</span>
+      {% endif %}
+    </div>
+    {% empty %}
+    <div class="list-group-item text-muted text-center py-5">
+      <i class="bi bi-bell-slash fs-2"></i>
+      <p class="mt-2">No notifications yet.</p>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

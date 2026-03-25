@@ -1,0 +1,61 @@
+{# auctions/templates/auctions/item_create.html #}
+{# Used for both create and edit modes #}
+{% extends "auctions/base.html" %}
+{% block title %}{% if edit_mode %}Edit Item{% else %}New Listing{% endif %} — AuctionHub{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+
+      <h3 class="fw-bold mb-4">
+        <i class="bi bi-{% if edit_mode %}pencil{% else %}plus-circle{% endif %} me-2 text-primary"></i>
+        {% if edit_mode %}Edit "{{ item.title }}"{% else %}Create New Item{% endif %}
+      </h3>
+
+      <div class="card">
+        <div class="card-body p-4">
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Item Title *</label>
+              {{ form.title }}
+              {% if form.title.errors %}<div class="text-danger small">{{ form.title.errors.0 }}</div>{% endif %}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Description *</label>
+              {{ form.description }}
+              {% if form.description.errors %}<div class="text-danger small">{{ form.description.errors.0 }}</div>{% endif %}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Condition *</label>
+              {{ form.condition }}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Image URL</label>
+              {{ form.image_url }}
+              <div class="form-text">Optional: paste a direct link to a photo of your item.</div>
+            </div>
+
+            {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors.0 }}</div>
+            {% endif %}
+
+            <div class="d-flex gap-2 mt-3">
+              <button type="submit" class="btn btn-primary">
+                {% if edit_mode %}Save Changes{% else %}Continue to Auction Setup →{% endif %}
+              </button>
+              <a href="{% url 'auctions:dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

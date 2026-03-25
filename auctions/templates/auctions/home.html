@@ -1,0 +1,59 @@
+{# auctions/templates/auctions/home.html #}
+{% extends "auctions/base.html" %}
+{% block title %}AuctionHub — Live Auctions{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- Hero -->
+  <div class="text-center py-5">
+    <h1 class="display-5 fw-bold"><i class="bi bi-hammer me-2 text-primary"></i>Live Auctions</h1>
+    <p class="lead text-muted">Bid on unique items. Win great deals.</p>
+    {% if not user.is_authenticated %}
+    <a href="{% url 'auctions:register' %}" class="btn btn-primary btn-lg me-2">Get Started</a>
+    <a href="{% url 'auctions:login' %}" class="btn btn-outline-secondary btn-lg">Log In</a>
+    {% else %}
+    <a href="{% url 'auctions:auction_list' %}" class="btn btn-primary btn-lg">Browse All Auctions</a>
+    {% endif %}
+  </div>
+
+  <!-- Featured auctions -->
+  <h4 class="mb-3 fw-semibold">Featured Auctions</h4>
+  <div class="row g-3">
+    {% for auction in auctions %}
+    <div class="col-sm-6 col-md-4 col-lg-3">
+      <div class="card h-100 auction-card">
+        {% if auction.item.image_url %}
+        <img src="{{ auction.item.image_url }}" class="card-img-top" style="height:160px;object-fit:cover;" alt="{{ auction.item.title }}" />
+        {% else %}
+        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height:160px;">
+          <i class="bi bi-image text-secondary fs-1"></i>
+        </div>
+        {% endif %}
+        <div class="card-body d-flex flex-column">
+          <span class="badge bg-secondary mb-1" style="width:fit-content;">{{ auction.category }}</span>
+          <h6 class="card-title fw-bold">{{ auction.item.title }}</h6>
+          <p class="text-muted small mb-1">by {{ auction.seller.username }}</p>
+          <p class="fw-bold text-success mb-1">
+            Starting: £{{ auction.starting_price }}
+          </p>
+          <p class="text-muted small mb-2">
+            <i class="bi bi-clock me-1"></i>Ends: {{ auction.end_time|date:"d M Y H:i" }}
+          </p>
+          <a href="{% url 'auctions:auction_detail' auction.auction_id %}"
+             class="btn btn-sm btn-outline-primary mt-auto">
+            View &amp; Bid
+          </a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5 text-muted">
+      <i class="bi bi-inbox fs-1"></i>
+      <p class="mt-2">No active auctions right now. Check back soon!</p>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

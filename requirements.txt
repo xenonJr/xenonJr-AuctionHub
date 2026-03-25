@@ -1,0 +1,52 @@
+# Core Django
+Django==4.2.11
+djangorestframework
+django-cors-headers
+django-filter
+drf-spectacular
+gunicorn
+django-celery-beat
+
+# Database & ORM
+mysqlclient
+django-extensions
+
+# Authentication & Security
+djangorestframework-simplejwt
+django-rest-auth
+bcrypt
+cryptography
+
+# Background Tasks
+celery
+redis
+django-redis
+
+# Email
+django-anymail
+Pillow
+
+# Testing
+pytest
+pytest-django
+pytest-cov
+factory-boy
+faker
+
+# Monitoring & Logging
+python-json-logger
+django-audit-log
+
+# Utilities
+python-decouple
+pytz
+requests
+
+# Code Quality
+black
+flake8
+isort
+
+# API Documentation
+drf-api-tracking
+

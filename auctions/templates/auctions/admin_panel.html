@@ -1,0 +1,140 @@
+{# auctions/templates/auctions/admin_panel.html #}
+{% extends "auctions/base.html" %}
+{% block title %}Admin Panel — AuctionHub{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <div class="d-flex align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold mb-0">
+        <i class="bi bi-shield-lock me-2 text-danger"></i>Admin Panel
+      </h3>
+      <small class="text-muted">Only staff and admins can see this page</small>
+    </div>
+    <a href="{% url 'auctions:audit_log' %}" class="btn btn-outline-secondary ms-auto btn-sm">
+      <i class="bi bi-journal-text me-1"></i>Audit Log
+    </a>
+  </div>
+
+  <!-- Platform stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-sm-4 col-md-2">
+      <div class="card text-center p-3 border-primary">
+        <div class="fs-2 fw-bold text-primary">{{ stats.total_users }}</div>
+        <div class="text-muted small">Users</div>
+      </div>
+    </div>
+    <div class="col-sm-4 col-md-2">
+      <div class="card text-center p-3 border-success">
+        <div class="fs-2 fw-bold text-success">{{ stats.active_auctions }}</div>
+        <div class="text-muted small">Active Auctions</div>
+      </div>
+    </div>
+    <div class="col-sm-4 col-md-2">
+      <div class="card text-center p-3">
+        <div class="fs-2 fw-bold">{{ stats.total_auctions }}</div>
+        <div class="text-muted small">Total Auctions</div>
+      </div>
+    </div>
+    <div class="col-sm-4 col-md-2">
+      <div class="card text-center p-3">
+        <div class="fs-2 fw-bold">{{ stats.total_bids }}</div>
+        <div class="text-muted small">Bids Placed</div>
+      </div>
+    </div>
+    <div class="col-sm-4 col-md-2">
+      <div class="card text-center p-3">
+        <div class="fs-2 fw-bold">{{ stats.total_escrows }}</div>
+        <div class="text-muted small">Escrows</div>
+      </div>
+    </div>
+    <div class="col-sm-4 col-md-2">
+      <div class="card text-center p-3 border-dark">
+        <div class="fs-2 fw-bold">
+          <a href="/admin/" class="text-decoration-none">
+            <i class="bi bi-box-arrow-up-right"></i>
+          </a>
+        </div>
+        <div class="text-muted small">Django Admin</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- Recent Users -->
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header fw-semibold">
+          <i class="bi bi-people me-1"></i>Newest Users
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Username</th><th>Email</th><th>Role</th><th>Joined</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for u in recent_users %}
+              <tr>
+                <td>{{ u.username }}</td>
+                <td class="small">{{ u.email }}</td>
+                <td>
+                  <span class="badge badge-role-{{ u.role }}">{{ u.get_role_display }}</span>
+                </td>
+                <td class="small">{{ u.created_at|date:"d M" }}</td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="4" class="text-muted text-center">No users yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Audit Logs -->
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header fw-semibold">
+          <i class="bi bi-journal-text me-1"></i>Recent Audit Events
+        </div>
+        <ul class="list-group list-group-flush">
+          {% for log in recent_logs %}
+          <li class="list-group-item">
+            <div class="d-flex justify-content-between">
+              <strong>{{ log.action }}</strong>
+              <small class="text-muted">{{ log.timestamp|date:"d M H:i" }}</small>
+            </div>
+            <small class="text-muted">
+              User: {{ log.user.username }}
+              {% if log.auction %} | Auction #{{ log.auction.auction_id }}{% endif %}
+            </small>
+          </li>
+          {% empty %}
+          <li class="list-group-item text-muted text-center py-3">No audit events yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Quick links -->
+  <div class="card mt-4">
+    <div class="card-body">
+      <h6 class="fw-semibold mb-3">Quick Links</h6>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="/admin/auctions/user/"    class="btn btn-outline-primary btn-sm">Manage Users</a>
+        <a href="/admin/auctions/auction/" class="btn btn-outline-success btn-sm">Manage Auctions</a>
+        <a href="/admin/auctions/bid/"     class="btn btn-outline-info btn-sm">View Bids</a>
+        <a href="/admin/auctions/escrow/"  class="btn btn-outline-warning btn-sm">View Escrows</a>
+        <a href="{% url 'auctions:audit_log' %}" class="btn btn-outline-secondary btn-sm">Full Audit Log</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

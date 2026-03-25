@@ -1,0 +1,78 @@
+{# auctions/templates/auctions/profile.html #}
+{% extends "auctions/base.html" %}
+{% block title %}My Profile — AuctionHub{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+
+      <h3 class="fw-bold mb-4"><i class="bi bi-person-circle me-2"></i>My Profile</h3>
+
+      <!-- Read-only summary -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                 style="width:56px;height:56px;font-size:1.5rem;">
+              {{ user.username|first|upper }}
+            </div>
+            <div>
+              <h5 class="mb-0">{{ user.username }}</h5>
+              <small class="text-muted">{{ user.email }}</small>
+              <br />
+              <span class="badge badge-role-{{ user.role }}">{{ user.get_role_display }}</span>
+            </div>
+          </div>
+          <table class="table table-sm mb-0">
+            <tr><th>Member since</th><td>{{ user.created_at|date:"d M Y" }}</td></tr>
+            <tr><th>Rating</th><td>{{ user.rating }} / 5.00</td></tr>
+            <tr><th>Total Sales</th><td>{{ user.total_sales }}</td></tr>
+            <tr><th>Total Purchases</th><td>{{ user.total_purchases }}</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Editable fields -->
+      <div class="card">
+        <div class="card-header fw-semibold">Update Details</div>
+        <div class="card-body">
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="row g-2 mb-3">
+              <div class="col">
+                <label class="form-label">First Name</label>
+                {{ form.first_name }}
+              </div>
+              <div class="col">
+                <label class="form-label">Last Name</label>
+                {{ form.last_name }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Phone</label>
+              {{ form.phone }}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Address</label>
+              {{ form.address }}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Bio</label>
+              {{ form.bio }}
+              <div class="form-text">Max 500 characters.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

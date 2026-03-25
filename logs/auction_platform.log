@@ -1,0 +1,556 @@
+WARNING 2026-03-24 21:17:50,782 log 13 133657328222976 Not Found: /favicon.ico
+WARNING 2026-03-24 21:19:36,702 log 11 133657328222976 Not Found: /favicon.ico
+ERROR 2026-03-25 15:22:16,242 signal 1 132261351256832 Signal handler <bound method DjangoFixup.on_import_modules of <celery.fixups.django.DjangoFixup object at 0x784a7cd52b90>> raised: ModuleNotFoundError("No module named 'django_celery_beat'")
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/celery/utils/dispatch/signal.py", line 280, in send
+    response = receiver(signal=self, sender=sender, **named)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/celery/fixups/django.py", line 103, in on_import_modules
+    self.worker_fixup.validate_models()
+  File "/usr/local/lib/python3.11/site-packages/celery/fixups/django.py", line 152, in validate_models
+    self.django_setup()
+  File "/usr/local/lib/python3.11/site-packages/celery/fixups/django.py", line 148, in django_setup
+    django.setup()
+  File "/usr/local/lib/python3.11/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+  File "/usr/local/lib/python3.11/site-packages/django/apps/registry.py", line 91, in populate
+    app_config = AppConfig.create(entry)
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/apps/config.py", line 193, in create
+    import_module(entry)
+  File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1140, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'django_celery_beat'
+ERROR 2026-03-25 15:22:16,253 signal 1 132261351256832 Signal handler <promise@0x784a7cd56670 --> <bound method Celery._autodiscover_tasks of <Celery auction_platform at 0x784a7ce52310>>> raised: AppRegistryNotReady("Apps aren't loaded yet.")
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/celery/utils/dispatch/signal.py", line 280, in send
+    response = receiver(signal=self, sender=sender, **named)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vine/promises.py", line 161, in __call__
+    return self.throw()
+           ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vine/promises.py", line 158, in __call__
+    retval = fun(*final_args, **final_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/celery/app/base.py", line 805, in _autodiscover_tasks
+    return self._autodiscover_tasks_from_fixups(related_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/celery/app/base.py", line 814, in _autodiscover_tasks_from_fixups
+    return self._autodiscover_tasks_from_names([
+                                               ^
+  File "/usr/local/lib/python3.11/site-packages/celery/app/base.py", line 817, in <listcomp>
+    for pkg in fixup.autodiscover_tasks()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/celery/fixups/django.py", line 123, in autodiscover_tasks
+    return [config.name for config in apps.get_app_configs()]
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/apps/registry.py", line 147, in get_app_configs
+    self.check_apps_ready()
+  File "/usr/local/lib/python3.11/site-packages/django/apps/registry.py", line 138, in check_apps_ready
+    raise AppRegistryNotReady("Apps aren't loaded yet.")
+django.core.exceptions.AppRegistryNotReady: Apps aren't loaded yet.
+ERROR 2026-03-25 15:22:16,545 signal 1 130181143560960 Signal handler <bound method DjangoFixup.on_import_modules of <celery.fixups.django.DjangoFixup object at 0x766626da9810>> raised: ModuleNotFoundError("No module named 'django_celery_beat'")
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/celery/utils/dispatch/signal.py", line 280, in send
+    response = receiver(signal=self, sender=sender, **named)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/celery/fixups/django.py", line 103, in on_import_modules
+    self.worker_fixup.validate_models()
+  File "/usr/local/lib/python3.11/site-packages/celery/fixups/django.py", line 152, in validate_models
+    self.django_setup()
+  File "/usr/local/lib/python3.11/site-packages/celery/fixups/django.py", line 148, in django_setup
+    django.setup()
+  File "/usr/local/lib/python3.11/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+  File "/usr/local/lib/python3.11/site-packages/django/apps/registry.py", line 91, in populate
+    app_config = AppConfig.create(entry)
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/apps/config.py", line 193, in create
+    import_module(entry)
+  File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1140, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'django_celery_beat'
+ERROR 2026-03-25 15:22:16,548 signal 1 130181143560960 Signal handler <promise@0x766626cae670 --> <bound method Celery._autodiscover_tasks of <Celery auction_platform at 0x766626ca7b50>>> raised: AppRegistryNotReady("Apps aren't loaded yet.")
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/celery/utils/dispatch/signal.py", line 280, in send
+    response = receiver(signal=self, sender=sender, **named)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vine/promises.py", line 161, in __call__
+    return self.throw()
+           ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vine/promises.py", line 158, in __call__
+    retval = fun(*final_args, **final_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/celery/app/base.py", line 805, in _autodiscover_tasks
+    return self._autodiscover_tasks_from_fixups(related_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/celery/app/base.py", line 814, in _autodiscover_tasks_from_fixups
+    return self._autodiscover_tasks_from_names([
+                                               ^
+  File "/usr/local/lib/python3.11/site-packages/celery/app/base.py", line 817, in <listcomp>
+    for pkg in fixup.autodiscover_tasks()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/celery/fixups/django.py", line 123, in autodiscover_tasks
+    return [config.name for config in apps.get_app_configs()]
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/apps/registry.py", line 147, in get_app_configs
+    self.check_apps_ready()
+  File "/usr/local/lib/python3.11/site-packages/django/apps/registry.py", line 138, in check_apps_ready
+    raise AppRegistryNotReady("Apps aren't loaded yet.")
+django.core.exceptions.AppRegistryNotReady: Apps aren't loaded yet.
+WARNING 2026-03-25 17:26:01,277 log 17 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:26:06,407 log 17 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:26:11,940 log 16 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:26:17,342 log 19 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:26:22,856 log 18 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:26:32,940 log 18 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:26:43,035 log 17 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:26:53,043 log 17 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:27:03,123 log 19 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:27:13,094 log 16 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:27:23,187 log 16 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:27:33,281 log 17 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:27:43,254 log 17 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:27:53,345 log 16 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:28:03,445 log 16 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:28:13,406 log 16 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:28:23,508 log 16 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:28:33,609 log 17 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:28:43,562 log 19 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:28:53,693 log 16 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:29:03,787 log 16 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:29:13,764 log 18 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:29:23,848 log 17 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:29:33,950 log 17 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:29:43,953 log 16 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:29:54,064 log 16 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:30:04,168 log 18 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:30:14,152 log 17 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:30:24,257 log 19 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:30:34,396 log 16 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:30:44,369 log 16 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:30:54,473 log 17 126338566562560 Unauthorized: /api/
+WARNING 2026-03-25 17:31:04,554 log 17 126338566562560 Unauthorized: /api/
+INFO 2026-03-25 17:41:54,485 beat 1 138683355939584 beat: Starting...
+INFO 2026-03-25 17:41:55,003 connection 1 123203507909376 Connected to redis://redis:6379/1
+INFO 2026-03-25 17:41:55,017 mingle 1 123203507909376 mingle: searching for neighbors
+INFO 2026-03-25 17:41:56,034 mingle 1 123203507909376 mingle: all alone
+INFO 2026-03-25 17:41:56,055 worker 1 123203507909376 celery@1eb1981ff310 ready.
+INFO 2026-03-25 17:46:54,809 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 17:51:54,808 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 17:56:54,810 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+WARNING 2026-03-25 17:59:17,460 log 12 137790818009856 Not Found: /
+WARNING 2026-03-25 17:59:17,538 log 11 137790818009856 Not Found: /favicon.ico
+WARNING 2026-03-25 18:01:15,853 log 12 137790818009856 Not Found: /
+WARNING 2026-03-25 18:01:16,193 log 11 137790818009856 Not Found: /favicon.ico
+WARNING 2026-03-25 18:01:31,919 log 11 137790818009856 Not Found: /static/admin/css/base.css
+WARNING 2026-03-25 18:01:31,936 log 10 137790818009856 Not Found: /static/admin/css/dark_mode.css
+WARNING 2026-03-25 18:01:31,942 log 11 137790818009856 Not Found: /static/admin/css/nav_sidebar.css
+WARNING 2026-03-25 18:01:31,964 log 12 137790818009856 Not Found: /static/admin/css/responsive.css
+WARNING 2026-03-25 18:01:31,966 log 19 137790818009856 Not Found: /static/admin/css/login.css
+WARNING 2026-03-25 18:01:32,000 log 11 137790818009856 Not Found: /static/admin/js/theme.js
+WARNING 2026-03-25 18:01:32,029 log 19 137790818009856 Not Found: /static/admin/js/nav_sidebar.js
+INFO 2026-03-25 18:01:54,810 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 18:06:54,811 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 18:11:54,812 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 18:16:54,813 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 18:21:54,814 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 18:26:54,816 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 18:31:54,816 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 18:36:54,817 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 18:41:54,820 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 18:41:54,842 beat 1 138683355939584 Scheduler: Sending due task send-auction-reminders-hourly (auctions.celery_tasks.send_auction_ending_reminders)
+ERROR 2026-03-25 18:41:54,862 consumer 1 123203507909376 Received unregistered task of type 'auctions.celery_tasks.send_auction_ending_reminders'.
+The message has been ignored and discarded.
+
+Did you remember to import the module containing this task?
+Or maybe you're using relative imports?
+
+Please see
+https://docs.celeryq.dev/en/latest/internals/protocol.html
+for more information.
+
+The full contents of the message body was:
+b'[[], {}, {"callbacks": null, "errbacks": null, "chain": null, "chord": null}]' (77b)
+
+The full contents of the message headers:
+{'lang': 'py', 'task': 'auctions.celery_tasks.send_auction_ending_reminders', 'id': '01c4ee62-4b87-4c4a-ba4a-08b4546173ed', 'shadow': None, 'eta': None, 'expires': None, 'group': None, 'group_index': None, 'retries': 0, 'timelimit': [None, None], 'root_id': '01c4ee62-4b87-4c4a-ba4a-08b4546173ed', 'parent_id': None, 'argsrepr': '()', 'kwargsrepr': '{}', 'origin': 'gen1@7eed06661a68', 'ignore_result': False, 'replaced_task_nesting': 0, 'stamped_headers': None, 'stamps': {}, 'periodic_task_name': 'send-auction-reminders-hourly'}
+
+The delivery info for this task is:
+{'exchange': '', 'routing_key': 'celery'}
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/celery/worker/consumer/consumer.py", line 668, in on_task_received
+    strategy = strategies[type_]
+               ~~~~~~~~~~^^^^^^^
+KeyError: 'auctions.celery_tasks.send_auction_ending_reminders'
+INFO 2026-03-25 18:46:54,821 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 18:51:54,824 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 18:56:54,827 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 19:01:54,830 beat 1 138683355939584 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+WARNING 2026-03-25 19:06:18,216 log 12 137790818009856 Not Found: /static/admin/css/nav_sidebar.css
+WARNING 2026-03-25 19:06:18,218 log 10 137790818009856 Not Found: /static/admin/css/responsive.css
+WARNING 2026-03-25 19:06:18,219 log 11 137790818009856 Not Found: /static/admin/css/dark_mode.css
+WARNING 2026-03-25 19:06:18,235 log 12 137790818009856 Not Found: /static/admin/css/login.css
+WARNING 2026-03-25 19:06:18,230 log 19 137790818009856 Not Found: /static/admin/css/base.css
+WARNING 2026-03-25 19:06:18,493 log 12 137790818009856 Not Found: /static/admin/js/theme.js
+WARNING 2026-03-25 19:06:18,510 log 19 137790818009856 Not Found: /static/admin/js/nav_sidebar.js
+WARNING 2026-03-25 19:06:19,713 log 19 137790818009856 Not Found: /static/admin/css/dark_mode.css
+WARNING 2026-03-25 19:06:19,724 log 11 137790818009856 Not Found: /static/admin/css/nav_sidebar.css
+WARNING 2026-03-25 19:06:19,730 log 10 137790818009856 Not Found: /static/admin/css/login.css
+WARNING 2026-03-25 19:06:19,735 log 12 137790818009856 Not Found: /static/admin/css/base.css
+WARNING 2026-03-25 19:06:19,755 log 12 137790818009856 Not Found: /static/admin/css/responsive.css
+WARNING 2026-03-25 19:06:19,779 log 11 137790818009856 Not Found: /static/admin/js/nav_sidebar.js
+WARNING 2026-03-25 19:06:19,770 log 19 137790818009856 Not Found: /static/admin/js/theme.js
+INFO 2026-03-25 19:07:21,736 beat 1 138869235221248 beat: Starting...
+INFO 2026-03-25 19:07:22,069 beat 1 138869235221248 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 19:07:22,324 connection 1 123571953378048 Connected to redis://redis:6379/1
+INFO 2026-03-25 19:07:22,334 mingle 1 123571953378048 mingle: searching for neighbors
+INFO 2026-03-25 19:07:23,369 mingle 1 123571953378048 mingle: all alone
+INFO 2026-03-25 19:07:23,394 worker 1 123571953378048 celery@80ae03731fb1 ready.
+WARNING 2026-03-25 19:07:32,011 log 18 140112897114880 Not Found: /static/admin/css/login.css
+WARNING 2026-03-25 19:07:31,997 log 16 140112897114880 Not Found: /static/admin/css/base.css
+WARNING 2026-03-25 19:07:32,030 log 18 140112897114880 Not Found: /static/admin/css/responsive.css
+WARNING 2026-03-25 19:07:32,227 log 16 140112897114880 Not Found: /static/admin/js/theme.js
+WARNING 2026-03-25 19:07:32,227 log 18 140112897114880 Not Found: /static/admin/js/nav_sidebar.js
+WARNING 2026-03-25 19:07:32,796 log 17 140112897114880 Not Found: /static/admin/css/nav_sidebar.css
+WARNING 2026-03-25 19:07:32,799 log 19 140112897114880 Not Found: /static/admin/css/dark_mode.css
+WARNING 2026-03-25 19:07:38,474 log 17 140112897114880 Not Found: /
+INFO 2026-03-25 19:23:39,220 beat 1 124076962816768 beat: Starting...
+INFO 2026-03-25 19:23:39,732 beat 1 124076962816768 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 19:23:39,947 connection 1 124948575056640 Connected to redis://redis:6379/1
+INFO 2026-03-25 19:23:39,955 mingle 1 124948575056640 mingle: searching for neighbors
+INFO 2026-03-25 19:23:40,812 mingle 1 124948575056640 mingle: all alone
+INFO 2026-03-25 19:23:40,839 worker 1 124948575056640 celery@d5237fd2ddd5 ready.
+WARNING 2026-03-25 19:23:47,964 log 10 129809152742144 Not Found: /static/admin/css/base.css
+WARNING 2026-03-25 19:23:48,017 log 11 129809152742144 Not Found: /static/admin/css/responsive.css
+WARNING 2026-03-25 19:23:48,048 log 10 129809152742144 Not Found: /static/admin/css/nav_sidebar.css
+WARNING 2026-03-25 19:23:48,071 log 13 129809152742144 Not Found: /static/admin/css/login.css
+WARNING 2026-03-25 19:23:48,158 log 13 129809152742144 Not Found: /static/admin/js/theme.js
+WARNING 2026-03-25 19:23:48,169 log 11 129809152742144 Not Found: /static/admin/js/nav_sidebar.js
+WARNING 2026-03-25 19:23:48,709 log 12 129809152742144 Not Found: /static/admin/css/dark_mode.css
+WARNING 2026-03-25 19:27:29,285 log 11 129809152742144 Not Found: /auctions
+WARNING 2026-03-25 19:27:39,158 log 10 129809152742144 Not Found: /auctions/
+INFO 2026-03-25 19:28:39,746 beat 1 124076962816768 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 19:36:55,692 beat 1 136638801949440 beat: Starting...
+INFO 2026-03-25 19:36:55,976 beat 1 136638801949440 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 19:36:56,182 connection 1 134610515354368 Connected to redis://redis:6379/1
+INFO 2026-03-25 19:36:56,190 mingle 1 134610515354368 mingle: searching for neighbors
+INFO 2026-03-25 19:36:57,227 mingle 1 134610515354368 mingle: all alone
+INFO 2026-03-25 19:36:57,254 worker 1 134610515354368 celery@95c7d5c65452 ready.
+ERROR 2026-03-25 19:37:02,816 log 10 123813326144256 Internal Server Error: /auctions/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/db/backends/mysql/base.py", line 75, in execute
+    return self.cursor.execute(query, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+  File "/usr/local/lib/python3.11/site-packages/MySQLdb/connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+MySQLdb.OperationalError: (1054, "Unknown column 'users.user_id' in 'field list'")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/auctions/html_views.py", line 116, in home_view
+    return render(request, 'auctions/home.html', {'auctions': auctions})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/backends/django.py", line 61, in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/base.py", line 175, in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/base.py", line 1005, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/base.py", line 966, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/loader_tags.py", line 157, in render
+    return compiled_parent._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/base.py", line 167, in _render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/base.py", line 1005, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/base.py", line 966, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/loader_tags.py", line 63, in render
+    result = block.nodelist.render(context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/base.py", line 1005, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/base.py", line 966, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/template/defaulttags.py", line 194, in render
+    len_values = len(values)
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/db/models/query.py", line 380, in __len__
+    self._fetch_all()
+  File "/usr/local/lib/python3.11/site-packages/django/db/models/query.py", line 1881, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/db/models/query.py", line 91, in __iter__
+    results = compiler.execute_sql(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/db/models/sql/compiler.py", line 1562, in execute_sql
+    cursor.execute(sql, params)
+  File "/usr/local/lib/python3.11/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+  File "/usr/local/lib/python3.11/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/usr/local/lib/python3.11/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/db/backends/mysql/base.py", line 75, in execute
+    return self.cursor.execute(query, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+  File "/usr/local/lib/python3.11/site-packages/MySQLdb/connections.py", line 286, in query
+    _mysql.connection.query(self, query)
+django.db.utils.OperationalError: (1054, "Unknown column 'users.user_id' in 'field list'")
+INFO 2026-03-25 19:41:54,844 beat 1 136638801949440 Scheduler: Sending due task send-auction-reminders-hourly (auctions.celery_tasks.send_auction_ending_reminders)
+ERROR 2026-03-25 19:41:54,849 consumer 1 134610515354368 Received unregistered task of type 'auctions.celery_tasks.send_auction_ending_reminders'.
+The message has been ignored and discarded.
+
+Did you remember to import the module containing this task?
+Or maybe you're using relative imports?
+
+Please see
+https://docs.celeryq.dev/en/latest/internals/protocol.html
+for more information.
+
+The full contents of the message body was:
+b'[[], {}, {"callbacks": null, "errbacks": null, "chain": null, "chord": null}]' (77b)
+
+The full contents of the message headers:
+{'lang': 'py', 'task': 'auctions.celery_tasks.send_auction_ending_reminders', 'id': '755c01df-caa1-4ede-935d-99ae9042f0b3', 'shadow': None, 'eta': None, 'expires': None, 'group': None, 'group_index': None, 'retries': 0, 'timelimit': [None, None], 'root_id': '755c01df-caa1-4ede-935d-99ae9042f0b3', 'parent_id': None, 'argsrepr': '()', 'kwargsrepr': '{}', 'origin': 'gen1@fbe772b68fb9', 'ignore_result': False, 'replaced_task_nesting': 0, 'stamped_headers': None, 'stamps': {}, 'periodic_task_name': 'send-auction-reminders-hourly'}
+
+The delivery info for this task is:
+{'exchange': '', 'routing_key': 'celery'}
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/celery/worker/consumer/consumer.py", line 668, in on_task_received
+    strategy = strategies[type_]
+               ~~~~~~~~~~^^^^^^^
+KeyError: 'auctions.celery_tasks.send_auction_ending_reminders'
+INFO 2026-03-25 19:41:55,998 beat 1 136638801949440 Scheduler: Sending due task close-auctions-every-5-minutes (auctions.celery_tasks.close_auctions_auto)
+INFO 2026-03-25 20:23:50,035 html_views 14 136108276953856 New user registered: bidder1@test.com (role=bidder)
+INFO 2026-03-25 20:24:46,381 html_views 12 136108276953856 New user registered: seller1@test.com (role=seller)
+WARNING 2026-03-25 20:34:06,774 decorators 14 136108276953856 Unauthorised admin access attempt by user 'seller01' (role=seller) to /auctions/admin-panel/
+WARNING 2026-03-25 20:34:06,782 log 14 136108276953856 Forbidden (Permission denied): /auctions/admin-panel/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/auctions/decorators.py", line 132, in _wrapped
+    raise PermissionDenied   # renders 403.html
+    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+INFO 2026-03-25 20:37:25,330 html_views 12 136108276953856 Auction 1 created by admin
+INFO 2026-03-25 20:38:45,726 models 1490 136108276953856 Bid 1 validated and saved - Amount: $1700.00
+ERROR 2026-03-25 20:38:45,736 consumer 1 134610515354368 Received unregistered task of type 'auctions.celery_tasks.notify_outbid'.
+The message has been ignored and discarded.
+
+Did you remember to import the module containing this task?
+Or maybe you're using relative imports?
+
+Please see
+https://docs.celeryq.dev/en/latest/internals/protocol.html
+for more information.
+
+The full contents of the message body was:
+b'[[1], {}, {"callbacks": null, "errbacks": null, "chain": null, "chord": null}]' (78b)
+
+The full contents of the message headers:
+{'lang': 'py', 'task': 'auctions.celery_tasks.notify_outbid', 'id': '8f08ef6f-84ba-4722-9409-a8c3d026fefd', 'shadow': None, 'eta': None, 'expires': None, 'group': None, 'group_index': None, 'retries': 0, 'timelimit': [None, None], 'root_id': '8f08ef6f-84ba-4722-9409-a8c3d026fefd', 'parent_id': None, 'argsrepr': '(1,)', 'kwargsrepr': '{}', 'origin': 'gen1490@0c7ea9a59c9e', 'ignore_result': False, 'replaced_task_nesting': 0, 'stamped_headers': None, 'stamps': {}}
+
+The delivery info for this task is:
+{'exchange': '', 'routing_key': 'celery'}
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/celery/worker/consumer/consumer.py", line 668, in on_task_received
+    strategy = strategies[type_]
+               ~~~~~~~~~~^^^^^^^
+KeyError: 'auctions.celery_tasks.notify_outbid'
+INFO 2026-03-25 20:39:35,242 html_views 2109 136108276953856 New user registered: bidder2@test.com (role=bidder)
+INFO 2026-03-25 20:39:54,190 models 1553 136108276953856 Bid 2 validated and saved - Amount: $1800.00
+ERROR 2026-03-25 20:39:54,191 consumer 1 134610515354368 Received unregistered task of type 'auctions.celery_tasks.notify_outbid'.
+The message has been ignored and discarded.
+
+Did you remember to import the module containing this task?
+Or maybe you're using relative imports?
+
+Please see
+https://docs.celeryq.dev/en/latest/internals/protocol.html
+for more information.
+
+The full contents of the message body was:
+b'[[2], {}, {"callbacks": null, "errbacks": null, "chain": null, "chord": null}]' (78b)
+
+The full contents of the message headers:
+{'lang': 'py', 'task': 'auctions.celery_tasks.notify_outbid', 'id': 'cf4bdce7-0f0f-4ac1-a987-f9320c567214', 'shadow': None, 'eta': None, 'expires': None, 'group': None, 'group_index': None, 'retries': 0, 'timelimit': [None, None], 'root_id': 'cf4bdce7-0f0f-4ac1-a987-f9320c567214', 'parent_id': None, 'argsrepr': '(2,)', 'kwargsrepr': '{}', 'origin': 'gen1553@0c7ea9a59c9e', 'ignore_result': False, 'replaced_task_nesting': 0, 'stamped_headers': None, 'stamps': {}}
+
+The delivery info for this task is:
+{'exchange': '', 'routing_key': 'celery'}
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/celery/worker/consumer/consumer.py", line 668, in on_task_received
+    strategy = strategies[type_]
+               ~~~~~~~~~~^^^^^^^
+KeyError: 'auctions.celery_tasks.notify_outbid'
+INFO 2026-03-25 20:40:56,711 models 1490 136108276953856 Bid 3 validated and saved - Amount: $1900.00
+ERROR 2026-03-25 20:40:56,712 consumer 1 134610515354368 Received unregistered task of type 'auctions.celery_tasks.notify_outbid'.
+The message has been ignored and discarded.
+
+Did you remember to import the module containing this task?
+Or maybe you're using relative imports?
+
+Please see
+https://docs.celeryq.dev/en/latest/internals/protocol.html
+for more information.
+
+The full contents of the message body was:
+b'[[3], {}, {"callbacks": null, "errbacks": null, "chain": null, "chord": null}]' (78b)
+
+The full contents of the message headers:
+{'lang': 'py', 'task': 'auctions.celery_tasks.notify_outbid', 'id': 'b6e3ba92-7d1f-4162-8757-2d4bcec99332', 'shadow': None, 'eta': None, 'expires': None, 'group': None, 'group_index': None, 'retries': 0, 'timelimit': [None, None], 'root_id': 'b6e3ba92-7d1f-4162-8757-2d4bcec99332', 'parent_id': None, 'argsrepr': '(3,)', 'kwargsrepr': '{}', 'origin': 'gen1490@0c7ea9a59c9e', 'ignore_result': False, 'replaced_task_nesting': 0, 'stamped_headers': None, 'stamps': {}}
+
+The delivery info for this task is:
+{'exchange': '', 'routing_key': 'celery'}
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/celery/worker/consumer/consumer.py", line 668, in on_task_received
+    strategy = strategies[type_]
+               ~~~~~~~~~~^^^^^^^
+KeyError: 'auctions.celery_tasks.notify_outbid'
+INFO 2026-03-25 20:41:52,073 models 1490 136108276953856 Auction 1 closed - Escrow 1 created
+INFO 2026-03-25 20:49:20,509 html_views 2383 136108276953856 Auction 2 created by seller01
+ERROR 2026-03-25 20:53:09,716 consumer 1 134610515354368 Received unregistered task of type 'auctions.celery_tasks.notify_outbid'.
+The message has been ignored and discarded.
+
+Did you remember to import the module containing this task?
+Or maybe you're using relative imports?
+
+Please see
+https://docs.celeryq.dev/en/latest/internals/protocol.html
+for more information.
+
+The full contents of the message body was:
+b'[[4], {}, {"callbacks": null, "errbacks": null, "chain": null, "chord": null}]' (78b)
+
+The full contents of the message headers:
+{'lang': 'py', 'task': 'auctions.celery_tasks.notify_outbid', 'id': 'ac94566d-f4ca-4250-b2f9-522f671ca459', 'shadow': None, 'eta': None, 'expires': None, 'group': None, 'group_index': None, 'retries': 0, 'timelimit': [None, None], 'root_id': 'ac94566d-f4ca-4250-b2f9-522f671ca459', 'parent_id': None, 'argsrepr': '(4,)', 'kwargsrepr': '{}', 'origin': 'gen1553@0c7ea9a59c9e', 'ignore_result': False, 'replaced_task_nesting': 0, 'stamped_headers': None, 'stamps': {}}
+
+The delivery info for this task is:
+{'exchange': '', 'routing_key': 'celery'}
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/celery/worker/consumer/consumer.py", line 668, in on_task_received
+    strategy = strategies[type_]
+               ~~~~~~~~~~^^^^^^^
+KeyError: 'auctions.celery_tasks.notify_outbid'
+INFO 2026-03-25 20:53:09,715 models 1553 136108276953856 Bid 4 validated and saved - Amount: $509.00
+WARNING 2026-03-25 21:03:37,698 log 12 136108276953856 Unauthorized: /api/auctions/trending/
+WARNING 2026-03-25 21:04:41,874 log 1553 136108276953856 Bad Request: /api/auth/token/
+WARNING 2026-03-25 21:05:00,393 log 2620 136108276953856 Unauthorized: /api/auth/token/
+WARNING 2026-03-25 21:05:21,384 log 2109 136108276953856 Unauthorized: /api/auth/token/
+ERROR 2026-03-25 21:05:33,123 log 1553 136108276953856 Internal Server Error: /api/auth/token/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/views/decorators/csrf.py", line 56, in wrapper_view
+    return view_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/views/generic/base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.11/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/rest_framework_simplejwt/views.py", line 46, in post
+    serializer.is_valid(raise_exception=True)
+  File "/usr/local/lib/python3.11/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/rest_framework/serializers.py", line 459, in run_validation
+    value = self.validate(value)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/rest_framework_simplejwt/serializers.py", line 75, in validate
+    refresh = self.get_token(self.user)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/rest_framework_simplejwt/serializers.py", line 66, in get_token
+    return cls.token_class.for_user(user)  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/rest_framework_simplejwt/tokens.py", line 227, in for_user
+    user_id = getattr(user, api_settings.USER_ID_FIELD)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'User' object has no attribute 'id'

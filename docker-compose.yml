@@ -1,0 +1,172 @@
+# docker-compose.yml
+
+version: '3.8'
+
+services:
+  # ==================== MYSQL DATABASE ====================
+  mysql:
+    image: mysql:8.0-debian
+    container_name: auction_platform_mysql
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-auction_platform}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root_password}
+      MYSQL_USER: ${DB_USER:-auction_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-password123}
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+    networks:
+      - auction_network
+
+  # ==================== REDIS ====================
+  redis:
+    image: redis:7-alpine
+    container_name: auction_platform_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --requirepass ""
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      timeout: 20s
+      retries: 10
+    networks:
+      - auction_network
+
+  # ==================== REDIS COMMANDER (OPTIONAL UI) ====================
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: auction_platform_redis_commander
+    environment:
+      REDIS_HOSTS: local:redis:6379
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+    networks:
+      - auction_network
+
+  # ==================== DJANGO WEB APPLICATION ====================
+  web:
+    build: .
+    container_name: auction_platform_web
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py collectstatic --noinput &&
+             gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 4"
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings
+      DEBUG: ${DEBUG:-False}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,web}
+      SECRET_KEY: ${DJANGO_SECRET_KEY:-change-this-in-production}
+      DB_ENGINE: django.db.backends.mysql
+      DB_NAME: ${DB_NAME:-auction_platform}
+      DB_USER: ${DB_USER:-auction_user}
+      DB_PASSWORD: ${DB_PASSWORD:-password123}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      EMAIL_BACKEND: django.core.mail.backends.console.EmailBackend
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/admin/"]
+      timeout: 20s
+      retries: 10
+    networks:
+      - auction_network
+
+  # ==================== CELERY WORKER ====================
+  celery_worker:
+    build: .
+    container_name: auction_platform_celery_worker
+    command: celery -A config worker -l info --concurrency=4
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings
+      DEBUG: ${DEBUG:-False}
+      SECRET_KEY: ${DJANGO_SECRET_KEY:-change-this-in-production}
+      DB_ENGINE: django.db.backends.mysql
+      DB_NAME: ${DB_NAME:-auction_platform}
+      DB_USER: ${DB_USER:-auction_user}
+      DB_PASSWORD: ${DB_PASSWORD:-password123}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      EMAIL_BACKEND: django.core.mail.backends.console.EmailBackend
+    volumes:
+      - .:/app
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    networks:
+      - auction_network
+
+  # ==================== CELERY BEAT (SCHEDULER) ====================
+  celery_beat:
+    build: .
+    container_name: auction_platform_celery_beat
+    command: celery -A config beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings
+      DEBUG: ${DEBUG:-False}
+      SECRET_KEY: ${DJANGO_SECRET_KEY:-change-this-in-production}
+      DB_ENGINE: django.db.backends.mysql
+      DB_NAME: ${DB_NAME:-auction_platform}
+      DB_USER: ${DB_USER:-auction_user}
+      DB_PASSWORD: ${DB_PASSWORD:-password123}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      EMAIL_BACKEND: django.core.mail.backends.console.EmailBackend
+    volumes:
+      - .:/app
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    networks:
+      - auction_network
+
+# ==================== VOLUMES ====================
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local
+  static_volume:
+    driver: local
+  media_volume:
+    driver: local
+
+# ==================== NETWORKS ====================
+networks:
+  auction_network:
+    driver: bridge

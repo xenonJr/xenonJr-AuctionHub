@@ -1,0 +1,171 @@
+{# auctions/templates/auctions/dashboard.html #}
+{% extends "auctions/base.html" %}
+{% block title %}Dashboard — AuctionHub{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <div class="d-flex align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold mb-0">
+        Welcome back, {{ user.first_name|default:user.username }}
+        <span class="badge badge-role-{{ user.role }} ms-2 fs-6">{{ user.get_role_display }}</span>
+      </h3>
+      <small class="text-muted">{{ user.email }}</small>
+    </div>
+    {% if user.role == 'seller' or user.is_staff %}
+    <a href="{% url 'auctions:item_create' %}" class="btn btn-primary ms-auto">
+      <i class="bi bi-plus-lg me-1"></i>New Listing
+    </a>
+    {% endif %}
+  </div>
+
+  <!-- Stats row -->
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-md-3">
+      <div class="card text-center p-3">
+        <div class="fs-2 fw-bold text-primary">{{ user.total_sales }}</div>
+        <div class="text-muted small">Total Sales</div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+      <div class="card text-center p-3">
+        <div class="fs-2 fw-bold text-success">{{ user.total_purchases }}</div>
+        <div class="text-muted small">Total Purchases</div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+      <div class="card text-center p-3">
+        <div class="fs-2 fw-bold text-warning">{{ user.rating }}</div>
+        <div class="text-muted small">Rating</div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+      <div class="card text-center p-3 {% if unread_count %}border-danger{% endif %}">
+        <div class="fs-2 fw-bold text-danger">{{ unread_count }}</div>
+        <div class="text-muted small">Unread Notifications</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- My Auctions -->
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header fw-semibold d-flex justify-content-between">
+          <span><i class="bi bi-hammer me-1"></i>My Auctions</span>
+          {% if user.role == 'seller' or user.is_staff %}
+          <a href="{% url 'auctions:item_create' %}" class="btn btn-sm btn-outline-primary">+ New</a>
+          {% endif %}
+        </div>
+        <ul class="list-group list-group-flush">
+          {% for auction in my_auctions %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <a href="{% url 'auctions:auction_detail' auction.auction_id %}" class="fw-semibold text-decoration-none">
+                {{ auction.item.title|truncatechars:30 }}
+              </a>
+              <br />
+              <small class="text-muted">Ends {{ auction.end_time|date:"d M H:i" }}</small>
+            </div>
+            <span class="badge
+              {% if auction.status == 'active' %}bg-success
+              {% elif auction.status == 'extended' %}bg-warning text-dark
+              {% elif auction.status == 'closed' %}bg-secondary
+              {% else %}bg-danger{% endif %}">
+              {{ auction.get_status_display }}
+            </span>
+          </li>
+          {% empty %}
+          <li class="list-group-item text-muted text-center py-3">No auctions yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <!-- My Bids -->
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header fw-semibold">
+          <i class="bi bi-currency-pound me-1"></i>My Recent Bids
+        </div>
+        <ul class="list-group list-group-flush">
+          {% for bid in my_bids %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <a href="{% url 'auctions:auction_detail' bid.auction.auction_id %}" class="fw-semibold text-decoration-none">
+                {{ bid.auction.item.title|truncatechars:28 }}
+              </a>
+              <br />
+              <small class="text-muted">{{ bid.bid_time|date:"d M H:i" }}</small>
+            </div>
+            <span class="fw-bold text-success">£{{ bid.amount }}</span>
+          </li>
+          {% empty %}
+          <li class="list-group-item text-muted text-center py-3">No bids placed yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header fw-semibold d-flex justify-content-between">
+          <span><i class="bi bi-bell me-1"></i>Notifications</span>
+          <a href="{% url 'auctions:notifications' %}" class="small">View all</a>
+        </div>
+        <ul class="list-group list-group-flush">
+          {% for notif in notifications %}
+          <li class="list-group-item {% if not notif.is_read %}list-group-item-warning{% endif %}">
+            <small class="text-muted d-block">{{ notif.get_type_display }}</small>
+            {{ notif.message }}
+          </li>
+          {% empty %}
+          <li class="list-group-item text-muted text-center py-3">All caught up!</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Escrows -->
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header fw-semibold">
+          <i class="bi bi-safe2 me-1"></i>Escrows
+        </div>
+        <ul class="list-group list-group-flush">
+          {% for escrow in my_escrows %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <span class="fw-semibold">{{ escrow.auction.item.title|truncatechars:28 }}</span>
+              <br />
+              <small class="text-muted">
+                {% if escrow.buyer == user %}You are the buyer{% else %}You are the seller{% endif %}
+              </small>
+            </div>
+            <span class="fw-bold">£{{ escrow.amount }}
+              <br />
+              <span class="badge bg-secondary">{{ escrow.status }}</span>
+            </span>
+          </li>
+          {% empty %}
+          <li class="list-group-item text-muted text-center py-3">No active escrows.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- end .row -->
+
+  {% if user.is_staff or user.role == 'admin' %}
+  <div class="mt-4">
+    <a href="{% url 'auctions:admin_panel' %}" class="btn btn-danger">
+      <i class="bi bi-shield-lock me-1"></i>Go to Admin Panel
+    </a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}
